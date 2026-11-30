@@ -336,7 +336,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>How to use Copilot to Improve an Existing Codebase</h1>
-        <p>Last updated on 2026-11-24 |
+        <p>Last updated on 2026-11-30 |
 
         <a href="https://github.com/carpentries/workbench-template-md/edit/main/episodes/04-use-copilot-improve-code.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -397,17 +397,18 @@ tools.</p>
 <section><h2 class="section-heading" id="inline-suggestions">Inline Suggestions<a class="anchor" aria-label="anchor" href="#inline-suggestions"></a></h2>
 <hr class="half-width"><p>Within VSCode, Copilot can provide “inline” suggestions as we type,
 which go much further than typical IDE autocomplete suggestions.</p>
-<p>If we select the Copilot icon again in the status bar, we can see the
-current inline settings:</p>
+<p>If we select the Copilot icon again in the status bar, then select
+<code>Inline Suggestions</code>, we can see the current inline
+settings:</p>
 <figure><img src="../fig/copilot-inline-settings.png" class="figure mx-auto d-block"></figure><p>So here, we can see that inline settings are:</p>
 <ul><li>Enabled for <code>Ghost text suggestions</code>, where suggestions
 appear as faded text</li>
 <li>Partially enabled for
 <code>Ghost text suggestions for Instructions</code>, since we have an
 instructions file for this project</li>
-<li>Enabled for <code>Next edit suggestions</code>, where it may predict
-changes that go beyond the immediate context to make suggestions in
-other places in your code</li>
+<li>Disabled for <code>Next edit suggestions</code>, where it may
+predict changes that go beyond the immediate context to make suggestions
+in other places in your code</li>
 <li>An <code>Eagerness</code> setting, so if you find inline suggestions
 appear too quickly and disrupt your flow, or aren’t appearing fast
 enough, you can set this here</li>
@@ -529,15 +530,17 @@ variables</li>
 <p>The inline suggestion for <code>plt.figure</code> suggested
 <code>constrained_layout=100</code>, which wasn’t approved since it
 doesn’t add any feature we want.</p>
-<p>For <code>.plot</code>, if the first suggestion of a
-<code>color</code> parameter is selected, it suggests variants of that
-for the other calls to <code>plot</code>, e.g.</p>
+<p>For <code>.plot</code>, if the first suggestion of <code>label</code>
+and <code>color</code> parameters are selected, it suggests variants of
+that for the other calls to <code>plot</code>, e.g.</p>
 <div class="codewrapper sourceCode" id="cb6">
 <h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a>    axes1.plot(data.mean(axis<span class="op">=</span><span class="dv">0</span>), color<span class="op">=</span><span class="st">'blue'</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a>    axes2.plot(data.mean(axis<span class="op">=</span><span class="dv">0</span>), color<span class="op">=</span><span class="st">'red'</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a>    axes3.plot(data.mean(axis<span class="op">=</span><span class="dv">0</span>), color<span class="op">=</span><span class="st">'green'</span>)</span></code></pre>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a>    axes1.plot(data.mean(axis<span class="op">=</span><span class="dv">0</span>), label<span class="op">=</span><span class="st">'mean'</span>, color<span class="op">=</span><span class="st">'blue'</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a>...</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a>    axes2.plot(data.<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">0</span>), label<span class="op">=</span><span class="st">'max'</span>, color<span class="op">=</span><span class="st">'red'</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1" aria-label="code-block-6-4"></a>...</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1" aria-label="code-block-6-5"></a>    axes3.plot(data.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">0</span>), label<span class="op">=</span><span class="st">'min'</span>, color<span class="op">=</span><span class="st">'green'</span>)</span></code></pre>
 </div>
 </div>
 </div>
@@ -654,11 +657,10 @@ knows who is making the commit.</p>
 <p>Let’s assume we want to rename the <code>axes</code> variables to
 have the prefix <code>subplot</code> instead, e.g. instead of
 <code>axes1</code>, we’d have <code>subplot1</code>.</p>
-<p>Using the <code>Local</code> harness and selecting
-<code>Agent</code>, have Copilot agent mode rename all of these
-variables by selecting the appropriate code in the editor and entering
-the request in the chat window, then verify and accept the changes if
-you agree with them. Does the code still run correctly?</p>
+<p>Using the <code>Local</code> harness, have Copilot agent mode rename
+all of these variables by selecting the appropriate code in the editor
+and entering the request in the chat window, then verify and accept the
+changes if you agree with them. Does the code still run correctly?</p>
 <p>Note: after selecting the code you want to change, you can also
 request edits by typing <code>Ctrl</code> + <code>I</code> (Linux) or
 <code>Cmd Key/Windows Key</code> + <code>I</code> (Mac/Windows) to have
@@ -969,12 +971,13 @@ know that the inflammation data format will change in the future, in
 ways that mean the NumPy library isn’t the ideal processing library of
 choice, and that the Pandas library (which is a more general purpose
 data analysis library) will be a much better fit for this work.</p>
-<p>Using the <code>Local</code> harness and <code>Agent</code> mode, ask
-Copilot to refactor your code to use Pandas instead of NumPy:</p>
+<p>Using the <code>Local</code> harness, ask Copilot to refactor your
+code to use Pandas instead of NumPy:</p>
 <p>Part 1:</p>
 <ol style="list-style-type: decimal"><li>Install Pandas into your virtual environment, e.g. enter
 <code>python -m pip install pandas</code> into your terminal</li>
-<li>Construct and enter a suitable prompt</li>
+<li>Start a new chat session, select the Python file as context, and
+enter a suitable prompt</li>
 <li>Review and accept the changes</li>
 <li>What do you need to do to be able to re-run the code?</li>
 <li>Does the code generate the correct results?</li>
@@ -1285,8 +1288,8 @@ a look at <a href="https://raw.githubusercontent.com/github/awesome-copilot/refs
 should be used</li>
 <li>A sequence of steps to follow, in this case starting with scanning a
 certain set of files to build context, using any
-<code>copilot-instructions.md</code> file, and generating a sections
-each based on specific criteria</li>
+<code>copilot-instructions.md</code> file, and generating specific
+sections each based on specific criteria:</li>
 <li>Some instructions clarifying how to format the README, and
 high-level guidance on how to write it</li>
 </ul><div id="accordionInstructor6" class="accordion instructor-note accordion-flush">
@@ -1320,7 +1323,6 @@ README</h3>
 <li>Download the <a href="https://raw.githubusercontent.com/github/awesome-copilot/refs/heads/main/skills/readme-blueprint-generator/SKILL.md" class="external-link">README
 generator skill</a> into that directory as <code>SKILL.md</code>
 </li>
-<li>Select agent mode and a model of your choice in the chat</li>
 <li>Use the skill to generate a README by typing
 <code>/readme-blueprint-generator</code> into the chat. The chat will
 autocomplete the name. Press enter to invoke it</li>
@@ -1432,8 +1434,8 @@ any links that you are not going to use.
   "url": "https://carpentries.github.io/workbench-template-md/instructor/04-use-copilot-improve-code.html",
   "identifier": "https://carpentries.github.io/workbench-template-md/instructor/04-use-copilot-improve-code.html",
   "dateCreated": "2026-01-13",
-  "dateModified": "2026-11-24",
-  "datePublished": "2026-11-24"
+  "dateModified": "2026-11-30",
+  "datePublished": "2026-11-30"
 }
 
   </script><script>
