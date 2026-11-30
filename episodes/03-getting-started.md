@@ -167,18 +167,8 @@ Just above this is another row of options.
 From the left to the right:
 
 - `+` / `Add Context` - choose files to add specific context for requests, to limit the scope of what you want the AI to look at
-- `Set Agent` - an agent selection dropdown, which allows you to set the mode of operation with Copilot.
-
-With the `Local` harness, each of these modes provides an increasing degree of autonomy for Copilot to interact with your code:
-
-  - `Ask` - ask questions about existing code (or anything else) without changing the code.
-  - `Plan` - helps you plan high-level changes in steps, refining a plan until you're ready to implement it.
-  - `Agent` - ask for a change and it will pursue this automatically, asking for clarifications and approvals when needed. It’s useful when you already understand a codebase that you want to change.
-
-Note that for the `Copilot` harness the `Plan` option doesn't appear.
-
-- `Models` - choose which AI model you wish to use. The free tier only provides access to `Auto`, meaning Copilot will choose which one to use for a task
-- `Configure Model` - choose to optimise requests for `Performance`, `Balance`, or `Intelligence`, with each level taking longer to process (and costing more tokens)
+- `Models` - a dropdown to select the model you wish to use. In the free tier, this is always set to `Auto`, so the model is selected for you
+- `Auto: details` - choose to optimise requests for `Efficiency`, `Balance`, or `Intelligence`, with each level taking longer to process (and costing more tokens)
 
 We'll focus on using the Local harness for this training.
 
@@ -187,11 +177,13 @@ We'll focus on using the Local harness for this training.
 Let's now use Copilot to help us understand this codebase.
 
 1. Select the `Local` harness from the `Set Session Target` dropdown.
-1. Select the `Ask` option in the `Set Agent` dropdown, since we don't want Copilot to make any changes.
 1. Select the `inflammation-plot.py` file in the File Explorer.
 You'll notice this appears as selectable "context" at the top of the chat box.
 1. Select the `+` button to add it to the chat context - it should change to an `x` symbol. Essentially, this sets the scope for what we're asking questions about.
-1. In the chat window ask the very high level question: `What does this code do?`, and press enter.
+1. In the chat window ask the very high level question: `/explain what does this code do?`, and press enter.
+
+The `/explain` is a command we give to the chat, in this case, to ask it to explain something.
+This is useful since we don't want Copilot to change anything.
 
 You'll find the response looks something like the following:
 
@@ -297,10 +289,15 @@ Add your improved questions to the shared Google Doc.
 
 5 mins.
 
-In the same chat thread, ask the following questions about the code:
+In the same chat thread, ensure `inflammation-plot.py` is selected as the context,
+then ask the following questions about the code:
 
-1. Describe the main packages used
-2. How is Matplotlib used to generate the plots?
+1. `/explain describe the main packages used`
+2. `/explain how is Matplotlib used to generate the plots?`
+
+If you haven't selected the Python file as context,
+you may find it asks you which range of lines to look at.
+Click away to close this choice and have it look at the whole file.
 
 Feel free to explore and ask other questions!
 
@@ -376,12 +373,13 @@ but let's ask Copilot instead.
 
 - Select `+` at the top of the chat window to create a new chat conversation
 - Select the `Local` harness (it defaults to `Copilot`)
-- Select the `Ask` option in the `Set Agent` dropdown, since we don't want Copilot to make any changes.
 - Ensure you have the `inflammation-plot.py` file open and selected in chat context
 - Choose a prompt to ask Copilot how to improve this code, e.g.:
-   - `How can I make this code more readable?`
-   - `How should I refactor this code to be more modular?`
-   - `What can I do to improve this code?`
+   - `/explain how can I make this code more readable?`
+   - `/explain how should I refactor this code to be more modular?`
+   - `/explain what can I do to improve this code?`
+
+Be sure to use `/explain` so it doesn't make any changes yet!
 
 Don't update your code with any of the suggestions just yet,
 we'll come to this in the next episode.
@@ -575,18 +573,6 @@ since LLMs (particularly on the free tier) have a limited contextual memory and 
 But in any case, we're essentially documenting the coding standards for our project,
 which is established good software development practice.
 
-::::::::::::::::::::::::::::::::::::::::: instructor
-
-## Checkpoint: I've disabled the inclusion of csv files
-
-::::::::::::::::::::::::::::::::::::::::: 
-
-If you wanted a stricter "default deny" approach instead, you could specify `false` for `*` and enable each filetype explicitly.
-
-There are stricter controls, including some that allow exclusion by directory specifications,
-but these are currently limited to Copilot Business users for their repositories and organisations.
-
-
 :::::::::::::::::::::::::: instructor
 
 For the next exercise, add two sections - one each for Benefits and Risks, so that participants can add their own comments to each category.
@@ -635,7 +621,7 @@ Possible risks:
 
 ::::::::::::::::::::::::::::::::: callout
 
-## Do Not Assign Rational where it Doesn't Exist
+## Do Not Assign Rationale where it Doesn't Exist
 
 It's tempting to assign a reason why AI models are making certain suggestions.
 However, it's importnat to note that there is no high-level rationale at all, despite appearances.
@@ -676,7 +662,7 @@ the date of which is also displayed.
 - Due to the way LLMs process requests, responses based on the same question will likely show differences.
 - To write a good chat response, be specific and add as much context as possible.
 - Add context to a prompt by including `#` followed by the context, e.g. `#inflammation-plot.py` or `#codebase'`.
-- Personalise Copilot's context by creating an `.github/.copilot-instructions.md` file.
+- Personalise Copilot's context by creating an `.github/copilot-instructions.md` file.
 - Due to the way LLMs work, there is no "rationale" behind Copilot's responses.
 - Check Copilot's usage for inline suggestions and chat messages within your current tier by selecting it's icon in the status bar.
 
