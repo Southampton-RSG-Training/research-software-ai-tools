@@ -169,7 +169,7 @@ git config --global user.email "fsurname@university.ac.uk"
 We’re going to set Nano, a simple, minimal command-line text editor to be the default for when you need to edit messages.  If you’re already comfortable with another command-line editor, feel free to select that!
 
 ```bash
-git config --global core.editor "nano -w"`
+git config --global core.editor "nano -w"
 ```
 
 The three commands above only need to be run once: the flag `--global` tells Git to use the settings for every project on this machine.
