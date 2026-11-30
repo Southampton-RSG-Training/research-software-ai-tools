@@ -39,6 +39,7 @@ Within VSCode, Copilot can provide "inline" suggestions as we type,
 which go much further than typical IDE autocomplete suggestions.
 
 If we select the Copilot icon again in the status bar,
+then select `Inline Suggestions`,
 we can see the current inline settings:
 
 ![](fig/copilot-inline-settings.png)
@@ -47,7 +48,7 @@ So here, we can see that inline settings are:
 
 - Enabled for `Ghost text suggestions`, where suggestions appear as faded text
 - Partially enabled for `Ghost text suggestions for Instructions`, since we have an instructions file for this project
-- Enabled for `Next edit suggestions`, where it may predict changes that go beyond the immediate context to make suggestions in other places in your code
+- Disabled for `Next edit suggestions`, where it may predict changes that go beyond the immediate context to make suggestions in other places in your code
 - An `Eagerness` setting, so if you find inline suggestions appear too quickly and disrupt your flow, or aren't appearing fast enough, you can set this here
 
 These suggestions will appear as "ghosted text" suggestion which you can autocomplete with tab,
@@ -146,13 +147,15 @@ Try this for the following function calls:
 The inline suggestion for `plt.figure` suggested `constrained_layout=100`,
 which wasn't approved since it doesn't add any feature we want.
 
-For `.plot`, if the first suggestion of a `color` parameter is selected,
+For `.plot`, if the first suggestion of `label` and `color` parameters are selected,
 it suggests variants of that for the other calls to `plot`, e.g.
 
 ```python
-    axes1.plot(data.mean(axis=0), color='blue')
-    axes2.plot(data.mean(axis=0), color='red')
-    axes3.plot(data.mean(axis=0), color='green')
+    axes1.plot(data.mean(axis=0), label='mean', color='blue')
+...
+    axes2.plot(data.max(axis=0), label='max', color='red')
+...
+    axes3.plot(data.min(axis=0), label='min', color='green')
 ```
 
 :::::::::::::::::::::::::::::::::::
@@ -252,7 +255,7 @@ Then select `Commit` again.
 Let's assume we want to rename the `axes` variables to have the prefix `subplot` instead,
 e.g. instead of `axes1`, we'd have `subplot1`.
 
-Using the `Local` harness and selecting `Agent`,
+Using the `Local` harness,
 have Copilot agent mode rename all of these variables by selecting the appropriate code in the editor and entering the request in the chat window,
 then verify and accept the changes if you agree with them.
 Does the code still run correctly?
@@ -500,13 +503,13 @@ Perhaps we know that the inflammation data format will change in the future,
 in ways that mean the NumPy library isn't the ideal processing library of choice,
 and that the Pandas library (which is a more general purpose data analysis library) will be a much better fit for this work.
 
-Using the `Local` harness and `Agent` mode,
+Using the `Local` harness,
 ask Copilot to refactor your code to use Pandas instead of NumPy:
 
 Part 1:
 
 1. Install Pandas into your virtual environment, e.g. enter `python -m pip install pandas` into your terminal
-1. Construct and enter a suitable prompt
+1. Start a new chat session, select the Python file as context, and enter a suitable prompt
 1. Review and accept the changes
 1. What do you need to do to be able to re-run the code?
 1. Does the code generate the correct results?
@@ -752,7 +755,7 @@ Take a look at https://raw.githubusercontent.com/github/awesome-copilot/refs/hea
 Looking at the file, we can see a number of structural features:
 
 - A metadata header at the top, describing the skill and when it should be used
-- A sequence of steps to follow, in this case starting with scanning a certain set of files to build context, using any `copilot-instructions.md` file, and generating a sections each based on specific criteria
+- A sequence of steps to follow, in this case starting with scanning a certain set of files to build context, using any `copilot-instructions.md` file, and generating specific sections each based on specific criteria:
 - Some instructions clarifying how to format the README, and high-level guidance on how to write it
 
 :::::::::::::::::::::::::: instructor
@@ -770,7 +773,6 @@ For the next exercise, add a section into the shared notes so that participants 
 1. Create a new skills directory at `.github/skills`
 1. Create a new directory at `.github/skills/readme-blueprint-generator`
 1. Download the [README generator skill](https://raw.githubusercontent.com/github/awesome-copilot/refs/heads/main/skills/readme-blueprint-generator/SKILL.md) into that directory as `SKILL.md`
-1. Select agent mode and a model of your choice in the chat
 1. Use the skill to generate a README by typing `/readme-blueprint-generator` into the chat. The chat will autocomplete the name. Press enter to invoke it
 1. Select `Retry` if you want it to try again
 
