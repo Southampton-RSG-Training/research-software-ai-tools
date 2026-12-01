@@ -91,7 +91,7 @@ Here are a few widely used IDEs across different languages and fields:
 
 ## An Example Project
 
-For this lesson we'll be using some example data held in a repository on GitHub,
+For this lesson we'll be using some example data and code held in a repository on GitHub,
 which we'll check out onto our machines using VSCode.
 The repository is available at `https://github.com/Southampton-RSG-Training/ai-tools-example.git`.
 
