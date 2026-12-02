@@ -395,7 +395,7 @@ For the free tier of Copilot, which is used throughout this training,
 we're only able to use a selection of models from the first row,
 and we can't choose which one is used for any given request.
 
-There are many [other models available](https://docs.github.com/en/copilot/get-started/plans#models) for use within various priced priced tiers,
+There are many [other models available](https://docs.github.com/en/copilot/get-started/plans#models) for use within various priced tiers,
 including other models from OpenAI and Anthropic, as well as models from Google (i.e. Gemini).
 Some of these e.g. GPT-5-Codex have been further optimised for writing code and other software engineering tasks.
 You can also find a [comparison of these models](https://docs.github.com/en/copilot/reference/ai-models/model-comparison).
