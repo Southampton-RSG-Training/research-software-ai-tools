@@ -395,7 +395,7 @@ For the free tier of Copilot, which is used throughout this training,
 we're only able to use a selection of models from the first row,
 and we can't choose which one is used for any given request.
 
-There are many [other models available](https://docs.github.com/en/copilot/get-started/plans#models) for use within various priced priced tiers,
+There are many [other models available](https://docs.github.com/en/copilot/get-started/plans#models) for use within various priced tiers,
 including other models from OpenAI and Anthropic, as well as models from Google (i.e. Gemini).
 Some of these e.g. GPT-5-Codex have been further optimised for writing code and other software engineering tasks.
 You can also find a [comparison of these models](https://docs.github.com/en/copilot/reference/ai-models/model-comparison).
@@ -429,7 +429,7 @@ There are two key quotas which are reset per month to be aware of (which we'll l
 ## References
 
 - [S.J. Hettrick et al, UK Research Software Survey 2014](https://zenodo.org/records/1183562)
-- [S.J. Hettrick et al, An investigation of the funding invested into software-reliant research"](https://github.com/softwaresaved/software_in_grants_GTR)
+- [S.J. Hettrick et al, An investigation of the funding invested into software-reliant research](https://github.com/softwaresaved/software_in_grants_GTR)
 - [S.J. Hettrick, It's Impossible to Conduct Research Without Software, Say 7 out of 10 UK Researchers](http://www.software.ac.uk/blog/2014-12-04-its-impossible-conduct-research-without-software-say-7-out-10-uk-researchers)
 - [Introduction to Generative AI for Researchers](https://www.lse.ac.uk/DSI/AI/AI-Research/Introduction-to-Generative-AI-for-researchers?entryId=2319c173-7bdc-45d3-9a69-d12fd54340d7&nodeId=e2e64854-5d30-44fa-a289-a5ef76104f3e)
 - [O'Brien, G., Parker, A., Eisty, N., & Carver, J. (2025). More code, less validation: Risk factors for over-reliance on AI coding tools among scientists.](https://arxiv.org/abs/2512.19644)
