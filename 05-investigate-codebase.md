@@ -176,6 +176,9 @@ How could you improve them for use in the future?
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
 - Build an array of useful reusable prompts to accomplish specific tasks related to software development.
+- Reusable Copilot skills can provide structured guidance for explaining code and reviewing a codebase.
+- A code-review skill can cover security, performance, code quality, architecture, testing, and documentation.
+- Tailor skills to the questions and review criteria that matter for the project, and treat their assessments as guidance to verify.
 - Review their usefulness and improve them over time.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
