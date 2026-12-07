@@ -20,7 +20,6 @@ exercises: 5
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - Describe where ChatGPT and similar large language models fit within the broader AI landscape.
-- List the three main categories of AI systems.
 - Explain, at a conceptual level, what generative AI and ChatGPT are.
 - Summarize the primary functions and intended use cases of common AI coding assistants.
 - Describe some common tasks undertaken by an IDE coding assistant.

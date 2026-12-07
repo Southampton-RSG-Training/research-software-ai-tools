@@ -8,7 +8,6 @@ exercises: 25
 
 - How do I use Copilot from within Visual Studio Code?
 - How can I improve the relevance of responses from Copilot for my project?
-- What are the practical differences between the language models available within VSCode?
 - How much of my Copilot quota have I used?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
