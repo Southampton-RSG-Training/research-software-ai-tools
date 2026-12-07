@@ -746,10 +746,10 @@ We can adapt these to our specific project needs.
 
 Let's create a reusable skill now.
 Our code repository is currently lacking a README, so let's adapt a pre-existing skill.
+
 There are many reusable and freely available Copilot resources at [Awesome GitHub Copilot](https://github.github.com/awesome-copilot/),
 including agents, skills, and instruction files, all available from a GitHub repository.
-
-Let's first obtain a reusable skill for generating README files.
+Let's obtain a reusable skill for generating README files.
 Take a look at https://raw.githubusercontent.com/github/awesome-copilot/refs/heads/main/skills/readme-blueprint-generator/SKILL.md:
 
 Looking at the file, we can see a number of structural features:
@@ -787,6 +787,9 @@ Add a short description to the shared notes document describing what you think a
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+Another resource to look at is the [Netherlands e-Science Center's RSE Agent Skills GitHub repository](https://github.com/fdiblen/rseng-agent-skills).
+As the name implies, it contains many RSE-focused skills covering testing, documentation, licensing, citing, packaging, releasing and reviewing research software, each provided in a format usable by major AI coding tool providers.
+Although it's targetted at Research Software Engineers, the skills are readily usable and adaptable for anyone using AI tools for coding.
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
@@ -795,7 +798,7 @@ Add a short description to the shared notes document describing what you think a
 - Always review and never blindly accept AI-generated code suggestions.
 - Copilot can write summary Git commit messages for us in VSCode by selecting the sparkle icon next to the commit message text box in the `Source control` navigation tab.
 - Agent mode can suggest larger-scale modifications to our code across multiple files by using `Agent` mode in the chat window, and entering a more comprehensive and complex request.
-- Select `Retry` to have Copilot re-generated a response.
+- Select `Retry` to have Copilot re-generate a response.
 - It's important to consider how to include AI-based coding assistants in your day-to-day development process to ensure accountability, quality, and sustainability are maintained within a codebase.
 - Skills in VSCode Copilot are reusable instructions and resources that guide Copilot through specific tasks.
 
